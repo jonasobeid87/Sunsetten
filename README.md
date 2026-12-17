@@ -72,7 +72,7 @@ Sæt begge telefoner på samme wi-fi. Lav en profil på hver, og tryk "Find en d
 
 ## Webudgaven
 
-Hele appen med intro, spørgsmål, runder, temaer, dates, sunsetmatches og chat ligger i `docs/index.html`. GitHub Pages viser den. Den bruger serveren fra `supabase/setup.sql` derefter `supabase/02_full_design.sql` og `supabase/03_children_after_match.sql`.
+Hele appen med intro, spørgsmål, runder, temaer, dates, sunsetmatches og chat ligger i `docs/index.html`. GitHub Pages viser den. Den bruger serveren fra `supabase/setup.sql` derefter `supabase/02_full_design.sql` , `supabase/03_children_after_match.sql` og `supabase/04_relay.sql`.
 
 Video på mobildata går gennem Cloudflares TURN-server. Funktionen `supabase/functions/relay` giver adgang og bruger hemmelighederne `TURN_KEY_ID` og `TURN_KEY_API_TOKEN` i Supabase. Mangler de, prøver appen kun direkte forbindelse.
 

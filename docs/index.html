@@ -326,11 +326,11 @@ const redraw=()=>{const x=$('.themes')?.scrollLeft,f=$('.fil')?.scrollLeft;draw(
 const round=()=>({k:0,met:[],dates:[],used:{},m:[],note:''});
 // Venter på den næste. Har man mødt nogen, og kommer der ikke flere, slutter runden.
 function look(){let alive=true;const since=Date.now(),say=t=>{const e=$('#qt');if(e)e.textContent=t};timers.push(setTimeout(()=>{},0));const here=()=>alive&&S.v=='queue';
- const ask=async()=>{if(!here())return;try{const r=await rpc('join_round',{p_met:S.met});if(!here())return r?.date&&quiet(rpc('leave_date',{p_date:r.date.id}));if(r.date)return begin(r.date);say(S.k?'Vi leder efter den næste':r.waiting>1?'Vi finder en, der passer til dig':'Du er klar. Vi venter på en til')}catch(e){say('Der er ikke forbindelse. Vi prøver igen')}
+ const ask=async()=>{if(!here())return;try{const r=await rpc('join_round',{p_met:S.met});if(!here())return r?.date&&quiet(rpc('leave_date',{p_date:r.date.id}));if(r.date)return begin(r.date);relay();say(S.k?'Vi leder efter den næste':r.waiting>1?'Vi finder en, der passer til dig':'Du er klar. Vi venter på en til')}catch(e){say('Der er ikke forbindelse. Vi prøver igen')}
   if(S.k&&Date.now()-since>14000)return finish();later(ask,1800)};
- Promise.all([openCam(),relay()]).then(([m])=>{if(!here()){if(S.v!='date')closeCam();return}show('pv',m);later(ask,S.note?2200:0)},()=>{if(here())go('oops',{note:'Vi kan ikke se dig',err:'Giv browseren adgang til kamera og mikrofon, og prøv igen. På iPhone: tryk på ikonet til venstre i adressefeltet, og vælg webstedsindstillinger.'})})}
+ openCam().then(m=>{if(!here()){if(S.v!='date')closeCam();return}show('pv',m);later(ask,S.note?2200:0)},()=>{if(here())go('oops',{note:'Vi kan ikke se dig',err:'Giv browseren adgang til kamera og mikrofon, og prøv igen. På iPhone: tryk på ikonet til venstre i adressefeltet, og vælg webstedsindstillinger.'})})}
 function begin(d){remote=null;const o=person(d.other);S.ice=ice(o,S.k);go('date',{d,o,note:''});
- hangup=connect({topic:'date:'+d.id,role:d.role,onRemote:m=>{remote=m;show('rv',m)},onUp:()=>{const ready=()=>rpc('date_ready',{p_date:d.id}).then(x=>{if(S.d?.id==d.id)S.d=x},()=>setTimeout(()=>S.v=='date'&&S.d?.id==d.id&&ready(),900));ready()},onLost:left=>{if(S.v=='date'&&S.d.id==d.id)broke(left?`${o.n} forlod daten. Vi finder en ny til dig`:'Forbindelsen røg. Vi finder en ny til dig')}});
+ relay().then(()=>{if(S.v!='date'||S.d?.id!=d.id)return;hangup=connect({topic:'date:'+d.id,role:d.role,onRemote:m=>{remote=m;show('rv',m)},onUp:()=>{const ready=()=>rpc('date_ready',{p_date:d.id}).then(x=>{if(S.d?.id==d.id)S.d=x},()=>setTimeout(()=>S.v=='date'&&S.d?.id==d.id&&ready(),900));ready()},onLost:left=>{if(S.v=='date'&&S.d.id==d.id)broke(left?`${o.n} forlod daten. Vi finder en ny til dig`:'Forbindelsen røg. Vi finder en ny til dig')}})});
  quiet(rpc('meet',{p_other:d.other.id}).then(x=>{if(x&&S.d?.id==d.id)S.o=person(x)}))}
 function broke(note,bye){const id=S.d.id;hangup(bye);remote=null;quiet(rpc('leave_date',{p_date:id}));go('queue',{note,d:null})}
 async function finish(){hangup();remote=null;closeCam();if(!S.dates.length)return go('home');go('count');let r;for(let i=0;i<12;i++){r=await quiet(rpc('round_results',{p_dates:S.dates}));if(r&&!r.pending)break;await new Promise(x=>setTimeout(x,900))}
@@ -396,7 +396,7 @@ async function boot(){S=fresh();try{const o=JSON.parse(localStorage.getItem('sun
  draw(true);if(!sb)return go('oops',{note:'Siden blev ikke hentet helt',err:'Tjek internettet, og prøv igen.'});
  try{me=await signIn();const a=await rpc('my_account');if(a){S.name=a.name;S.year=String(a.year);S.photo=a.photo||'';for(const k of KEEP)if(a[k]!=null&&typeof a[k]==typeof S[k])S[k]=a[k];S.done=a.done?1:0;if(S.done)S.step=0}
   if(!live)live=sb.channel('inbox').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},refresh).subscribe();
-  relay();if(S.done){await refresh();go('home')}else go('welcome')
+  if(S.done){await refresh();go('home')}else go('welcome')
  }catch(e){go('oops',{note:'Der er ikke forbindelse',err:/nonymous/.test(e.message)?'Anonymous sign-ins er ikke slået til i Supabase.':'Tjek internettet, og prøv igen.'})}}
 A.retry=boot;boot();
 }
