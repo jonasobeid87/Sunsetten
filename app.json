@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "SunsetTen",
+    "slug": "sunsetten",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "dk.sunsetten.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Dem, du er på date med, skal kunne se dig.",
+        "NSMicrophoneUsageDescription": "Dem, du er på date med, skal kunne høre dig.",
+        "NSLocalNetworkUsageDescription": "Gør videoen hurtigere, når I er på samme netværk.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "dk.sunsetten.app",
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive.png", "backgroundColor": "#21436f" },
+      "permissions": ["CAMERA", "RECORD_AUDIO", "MODIFY_AUDIO_SETTINGS", "ACCESS_NETWORK_STATE", "BLUETOOTH_CONNECT", "VIBRATE"]
+    },
+    "plugins": [
+      "expo-sqlite",
+      ["expo-build-properties", { "android": { "extraProguardRules": "-keep class org.webrtc.** { *; }\n-keep class com.oney.WebRTCModule.** { *; }\n-keep class com.zxcpoiu.incallmanager.** { *; }" } }]
+    ]
+  }
+}
