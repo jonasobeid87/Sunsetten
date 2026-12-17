@@ -72,4 +72,8 @@ Sæt begge telefoner på samme wi-fi. Lav en profil på hver, og tryk "Find en d
 
 ## Webudgaven
 
-Mappen `docs/` er den færdige webudgave, som GitHub Pages viser. Den bygges af samme kode med `web/build.mjs`.
+Hele appen med intro, spørgsmål, runder, temaer, dates, sunsetmatches og chat ligger i `docs/index.html`. GitHub Pages viser den. Den bruger serveren fra `supabase/setup.sql` og derefter `supabase/02_full_design.sql`.
+
+Mappen `src/` er den tidligere tekniske testudgave til iPhone og Android. Den mangler designet.
+
+Før lancering: sæt `strict_matching()` til true i databasen. Under test kan alle møde alle, også selv om køn og alder ikke passer.
