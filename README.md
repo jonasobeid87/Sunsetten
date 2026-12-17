@@ -72,7 +72,7 @@ Sæt begge telefoner på samme wi-fi. Lav en profil på hver, og tryk "Find en d
 
 ## Webudgaven
 
-Hele appen med intro, spørgsmål, runder, temaer, dates, sunsetmatches og chat ligger i `docs/index.html`. GitHub Pages viser den. Den bruger serveren fra `supabase/setup.sql` og derefter `supabase/02_full_design.sql`.
+Hele appen med intro, spørgsmål, runder, temaer, dates, sunsetmatches og chat ligger i `docs/index.html`. GitHub Pages viser den. Den bruger serveren fra `supabase/setup.sql` derefter `supabase/02_full_design.sql` og `supabase/03_children_after_match.sql`.
 
 Mappen `src/` er den tidligere tekniske testudgave til iPhone og Android. Den mangler designet.
 
