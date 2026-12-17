@@ -74,6 +74,8 @@ Sæt begge telefoner på samme wi-fi. Lav en profil på hver, og tryk "Find en d
 
 Hele appen med intro, spørgsmål, runder, temaer, dates, sunsetmatches og chat ligger i `docs/index.html`. GitHub Pages viser den. Den bruger serveren fra `supabase/setup.sql` derefter `supabase/02_full_design.sql` og `supabase/03_children_after_match.sql`.
 
+Video på mobildata går gennem Cloudflares TURN-server. Funktionen `supabase/functions/relay` giver adgang og bruger hemmelighederne `TURN_KEY_ID` og `TURN_KEY_API_TOKEN` i Supabase. Mangler de, prøver appen kun direkte forbindelse.
+
 Mappen `src/` er den tidligere tekniske testudgave til iPhone og Android. Den mangler designet.
 
 Før lancering: sæt `strict_matching()` til true i databasen. Under test kan alle møde alle, også selv om køn og alder ikke passer.
